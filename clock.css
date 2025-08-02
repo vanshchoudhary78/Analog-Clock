@@ -1,0 +1,124 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: #ffffff;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #212121;
+}
+
+.container {
+    position: relative;
+}
+
+.clock{
+    width:300px;
+    height:300px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid  rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: rotate(calc(30deg * var(--i)));
+    inset: 12px;
+    text-align:center;
+}
+
+.clock span b {
+    transform: rotate(calc(-30deg * var(--i)));
+    display: inline-block;
+    font-size: 12px;
+}
+
+.clock::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    z-index: 2;
+    
+}
+
+.hand{
+    position: absolute;
+    display:flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hand i3{
+    position: absolute;
+    transform: rotate(calc(var(--i) * 30deg));
+    width: 4px;
+    height: 60px;
+    background-color: var(--clr);
+    border-radius: 8px; 
+}
+
+.hand i{
+    position: absolute;
+    transform: rotate(calc(var(--i) * 6deg));
+    width: 2px;
+    height: 80px;
+    background-color: var(--clr);
+    border-radius: 8px; 
+}
+
+.hand i2{
+    position: absolute;
+    transform: rotate(calc(var(--i) * 6deg));
+    width: 2px;
+    height: 75px;
+    background-color: var(--clr);
+    border-radius: 8px; 
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+.btn a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+
+}
+
+
+@media (max-width: 300px) {
+    .container {
+        width: 100%;
+        padding: 20px;
+    }
+    .clock {
+        /* flex-direction: column; */
+        width: 250px;
+        height: 250px;
+    }
+    .hand i3, .hand i, .hand i2 {
+        width: 3px;
+        height: 50px;
+    }
+
+    .btn {
+        flex-direction: column;
+    }
+}
